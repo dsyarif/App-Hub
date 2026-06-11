@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Hub — BKPSDM Kota Pekalongan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* === TOKENS === */
+    :root {
+      --navy:      #0F1B2D;
+      --navy-mid:  #162338;
+      --navy-card: #1A2C45;
+      --blue:      #1E4D8C;
+      --blue-lite: #2563B0;
+      --gold:      #F0A500;
+      --gold-dim:  #C8891A;
+      --white:     #F4F8FF;
+      --muted:     #8BA3C2;
+      --text:      #D0E0F5;
+      --border:    rgba(255,255,255,0.07);
+      --radius:    10px;
+      --shadow:    0 4px 24px rgba(0,0,0,0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* === HEADER === */
+    header {
+      background: linear-gradient(135deg, var(--navy-mid) 0%, var(--blue) 100%);
+      border-bottom: 2px solid var(--gold);
+      padding: 0 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    .brand-icon {
+      width: 38px; height: 38px;
+      background: var(--gold);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .brand-text { line-height: 1.2; }
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.01em;
+    }
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--gold);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .header-search {
+      flex: 1;
+      max-width: 380px;
+      position: relative;
+    }
+    .header-search input {
+      width: 100%;
+      padding: 0.5rem 1rem 0.5rem 2.6rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .header-search input::placeholder { color: var(--muted); }
+    .header-search input:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,0.12);
+    }
+    .search-icon {
+      position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%);
+      color: var(--muted); font-size: 0.9rem; pointer-events: none;
+    }
+    .btn-add {
+      display: flex; align-items: center; gap: 0.4rem;
+      padding: 0.45rem 1rem;
+      background: var(--gold);
+      color: var(--navy);
+      border: none; border-radius: 999px;
+      font-family: inherit; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .btn-add:hover { background: #ffc033; }
+    .btn-add:active { transform: scale(0.97); }
+
+    /* === HERO STRIP === */
+    .hero-strip {
+      background: var(--navy-card);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .hero-greeting {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .hero-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .stats-row {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+      font-family: 'IBM Plex Mono', monospace;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 0.2rem;
+    }
+
+    /* === LAYOUT === */
+    .layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* === SIDEBAR === */
+    .sidebar {
+      position: sticky;
+      top: 80px;
+    }
+    .sidebar-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      padding-left: 0.5rem;
+    }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .cat-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.875rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s, color 0.15s;
+      width: 100%;
+    }
+    .cat-btn:hover { background: var(--navy-card); color: var(--white); }
+    .cat-btn.active {
+      background: rgba(240,165,0,0.12);
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .cat-count {
+      font-size: 0.75rem;
+      background: var(--navy-mid);
+      border-radius: 999px;
+      padding: 0.1rem 0.5rem;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .cat-btn.active .cat-count {
+      background: rgba(240,165,0,0.2);
+      color: var(--gold);
+    }
+
+    /* === MAIN GRID === */
+    .main-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .result-count {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    /* === APP CARD === */
+    .app-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .app-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s;
+    }
+    .app-card:hover {
+      border-color: rgba(240,165,0,0.3);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .app-card:hover::before { transform: scaleX(1); }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .card-icon {
+      width: 44px; height: 44px;
+      background: rgba(240,165,0,0.1);
+      border: 1px solid rgba(240,165,0,0.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .card-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .badge-aktif { background: rgba(52,211,153,0.15); color: #34d399; }
+    .badge-beta  { background: rgba(251,191,36,0.15); color: #fbbf24; }
+    .badge-dev   { background: rgba(148,163,184,0.15); color: #94a3b8; }
+
+    .card-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+    }
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .tag {
+      font-size: 0.68rem;
+      padding: 0.15rem 0.5rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.25rem;
+    }
+    .card-cat {
+      font-size: 0.72rem;
+      color: var(--blue-lite);
+      font-weight: 600;
+    }
+    .btn-open {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 0;
+      display: flex; align-items: center; gap: 0.25rem;
+    }
+    .btn-open:hover { text-decoration: underline; }
+
+    /* === EMPTY STATE === */
+    .empty-state {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--muted);
+    }
+    .empty-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.4; }
+    .empty-state p { font-size: 0.9rem; }
+
+    /* === MODAL === */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--navy-card);
+      border: 1px solid rgba(240,165,0,0.3);
+      border-radius: 14px;
+      padding: 2rem;
+      width: 100%; max-width: 500px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      transform: translateY(10px);
+      transition: transform 0.2s;
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-close {
+      background: none; border: none; color: var(--muted);
+      font-size: 1.2rem; cursor: pointer; padding: 0;
+      transition: color 0.15s;
+    }
+    .modal-close:hover { color: var(--white); }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group {
+      display: flex; flex-direction: column; gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .form-group.full { grid-column: 1/-1; }
+    label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    input[type=text], input[type=url], select, textarea {
+      padding: 0.6rem 0.85rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--white);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    select option { background: var(--navy-card); }
+    textarea { resize: vertical; min-height: 80px; }
+    .form-actions {
+      display: flex; justify-content: flex-end; gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .btn-cancel {
+      padding: 0.55rem 1.2rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--muted);
+      font-family: inherit; font-size: 0.875rem;
+      cursor: pointer; transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-cancel:hover { border-color: var(--muted); color: var(--white); }
+    .btn-save {
+      padding: 0.55rem 1.4rem;
+      background: var(--gold);
+      border: none; border-radius: 8px;
+      color: var(--navy);
+      font-family: inherit; font-size: 0.875rem; font-weight: 700;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .btn-save:hover { background: #ffc033; }
+
+    /* === EDIT/DELETE buttons on card === */
+    .card-actions {
+      position: absolute; top: 0.75rem; right: 0.75rem;
+      display: none; gap: 0.3rem;
+    }
+    .app-card:hover .card-actions { display: flex; }
+    .btn-icon {
+      width: 28px; height: 28px;
+      background: var(--navy-mid);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; cursor: pointer;
+      color: var(--muted); transition: color 0.15s, border-color 0.15s;
+    }
+    .btn-icon:hover { color: var(--white); border-color: var(--muted); }
+    .btn-icon.del:hover { color: #f87171; border-color: #f87171; }
+
+    /* === TOAST === */
+    .toast {
+      position: fixed; bottom: 1.5rem; right: 1.5rem;
+      background: var(--navy-card);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.85rem; color: var(--white);
+      box-shadow: var(--shadow);
+      z-index: 300;
+      transform: translateY(10px); opacity: 0;
+      transition: transform 0.25s, opacity 0.25s;
+      pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .layout { grid-template-columns: 1fr; padding: 1rem; }
+      .sidebar { position: static; }
+      .sidebar-nav { flex-direction: row; flex-wrap: wrap; }
+      .hero-strip .hero-inner { flex-direction: column; align-items: flex-start; }
+      .header-search { display: none; }
+      .brand-title { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="brand" href="#">
+      <div class="brand-icon">🏛️</div>
+      <div class="brand-text">
+        <div class="brand-title">App Hub BKPSDM</div>
+        <div class="brand-sub">Kota Pekalongan</div>
+      </div>
+    </a>
+    <div class="header-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Cari aplikasi..." />
+    </div>
+    <button class="btn-add" onclick="openModal()">
+      ＋ Tambah Aplikasi
+    </button>
+  </div>
+</header>
+
+<!-- HERO STRIP -->
+<div class="hero-strip">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-greeting">Portal Aplikasi Internal</div>
+      <div class="hero-title">Dashboard Staf Renval</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num" id="statTotal">0</div>
+        <div class="stat-label">Total Aplikasi</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="statAktif">0</div>
+        <div class="stat-label">Aktif</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="statKat">0</div>
+        <div class="stat-label">Kategori</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-label">Kategori</div>
+    <nav class="sidebar-nav" id="categoryNav"></nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <div class="main-header">
+      <div class="section-title" id="sectionTitle">Semua Aplikasi</div>
+      <div class="result-count" id="resultCount"></div>
+    </div>
+    <div class="apps-grid" id="appsGrid"></div>
+  </main>
+</div>
+
+<!-- MODAL TAMBAH/EDIT -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-title">
+      <span id="modalTitle">Tambah Aplikasi</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <input type="hidden" id="editId" />
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nama Aplikasi *</label>
+        <input type="text" id="fName" placeholder="cth: Kalkulator TPP" />
+      </div>
+      <div class="form-group">
+        <label>Icon (Emoji)</label>
+        <input type="text" id="fIcon" placeholder="cth: 💰" maxlength="4" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Deskripsi *</label>
+      <textarea id="fDesc" placeholder="Jelaskan fungsi aplikasi ini..."></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Kategori *</label>
+        <input type="text" id="fCategory" placeholder="cth: Kepegawaian" list="catSuggestions" />
+        <datalist id="catSuggestions"></datalist>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select id="fStatus">
+          <option value="aktif">Aktif</option>
+          <option value="beta">Beta</option>
+          <option value="dev">Development</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>URL Aplikasi</label>
+      <input type="url" id="fUrl" placeholder="https://..." />
+    </div>
+    <div class="form-group">
+      <label>Tags (pisah dengan koma)</label>
+      <input type="text" id="fTags" placeholder="cth: ASN, Kinerja, Absensi" />
+    </div>
+    <div class="form-actions">
+      <button class="btn-cancel" onclick="closeModal()">Batal</button>
+      <button class="btn-save" onclick="saveApp()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ============================
+  // STATE & STORAGE
+  // ============================
+  const STORAGE_KEY = 'bkpsdm_apps_v1';
+  let apps = [];
+  let activeCategory = 'Semua';
+  let searchQuery = '';
+
+  async function loadApps() {
+    // Try localStorage first
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      apps = JSON.parse(saved);
+    } else {
+      // Load from apps.json (seed data)
+      try {
+        const res = await fetch('apps.json');
+        apps = await res.json();
+        saveToStorage();
+      } catch {
+        apps = [];
+      }
+    }
+    render();
+  }
+
+  function saveToStorage() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+  }
+
+  // ============================
+  // RENDER
+  // ============================
+  function getCategories() {
+    const cats = [...new Set(apps.map(a => a.category))].sort();
+    return cats;
+  }
+
+  function getFiltered() {
+    return apps.filter(a => {
+      const matchCat = activeCategory === 'Semua' || a.category === activeCategory;
+      const q = searchQuery.toLowerCase();
+      const matchQ = !q ||
+        a.name.toLowerCase().includes(q) ||
+        a.description.toLowerCase().includes(q) ||
+        (a.tags || []).some(t => t.toLowerCase().includes(q)) ||
+        a.category.toLowerCase().includes(q);
+      return matchCat && matchQ;
+    });
+  }
+
+  function render() {
+    renderStats();
+    renderCategories();
+    renderGrid();
+  }
+
+  function renderStats() {
+    document.getElementById('statTotal').textContent = apps.length;
+    document.getElementById('statAktif').textContent = apps.filter(a => a.status === 'aktif').length;
+    document.getElementById('statKat').textContent = getCategories().length;
+  }
+
+  function renderCategories() {
+    const cats = ['Semua', ...getCategories()];
+    const nav = document.getElementById('categoryNav');
+    nav.innerHTML = cats.map(cat => {
+      const count = cat === 'Semua' ? apps.length : apps.filter(a => a.category === cat).length;
+      return `<button class="cat-btn ${cat === activeCategory ? 'active' : ''}"
+                onclick="setCategory('${cat}')">
+                ${cat}
+                <span class="cat-count">${count}</span>
+              </button>`;
+    }).join('');
+
+    // Update datalist for form
+    const dl = document.getElementById('catSuggestions');
+    if (dl) dl.innerHTML = getCategories().map(c => `<option value="${c}">`).join('');
+  }
+
+  function renderGrid() {
+    const filtered = getFiltered();
+    const grid = document.getElementById('appsGrid');
+    document.getElementById('resultCount').textContent =
+      `${filtered.length} aplikasi`;
+    document.getElementById('sectionTitle').textContent =
+      activeCategory === 'Semua' ? 'Semua Aplikasi' : activeCategory;
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">🔍</div>
+          <p>Tidak ada aplikasi ditemukan.<br>Coba ubah pencarian atau <strong>tambah aplikasi baru</strong>.</p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(app => `
+      <div class="app-card" onclick="openApp('${app.url}')">
+        <div class="card-actions" onclick="event.stopPropagation()">
+          <div class="btn-icon" onclick="editApp(${app.id})" title="Edit">✏️</div>
+          <div class="btn-icon del" onclick="deleteApp(${app.id})" title="Hapus">🗑</div>
+        </div>
+        <div class="card-top">
+          <div class="card-icon">${app.icon || '📦'}</div>
+          <span class="card-badge badge-${app.status || 'aktif'}">${app.status || 'aktif'}</span>
+        </div>
+        <div class="card-name">${app.name}</div>
+        <div class="card-desc">${app.description}</div>
+        <div class="card-tags">
+          ${(app.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
+        </div>
+        <div class="card-footer">
+          <span class="card-cat">${app.category}</span>
+          <button class="btn-open">Buka →</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ============================
+  // ACTIONS
+  // ============================
+  function setCategory(cat) {
+    activeCategory = cat;
+    render();
+  }
+
+  function openApp(url) {
+    if (url && url !== '#') window.open(url, '_blank');
+  }
+
+  // ============================
+  // MODAL
+  // ============================
+  function openModal(app) {
+    const overlay = document.getElementById('modalOverlay');
+    document.getElementById('modalTitle').textContent = app ? 'Edit Aplikasi' : 'Tambah Aplikasi';
+    document.getElementById('editId').value = app ? app.id : '';
+    document.getElementById('fName').value = app ? app.name : '';
+    document.getElementById('fIcon').value = app ? app.icon : '📦';
+    document.getElementById('fDesc').value = app ? app.description : '';
+    document.getElementById('fCategory').value = app ? app.category : '';
+    document.getElementById('fStatus').value = app ? (app.status || 'aktif') : 'aktif';
+    document.getElementById('fUrl').value = app ? (app.url === '#' ? '' : app.url) : '';
+    document.getElementById('fTags').value = app ? (app.tags || []).join(', ') : '';
+    overlay.classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+
+  function editApp(id) {
+    const app = apps.find(a => a.id === id);
+    if (app) openModal(app);
+  }
+
+  function deleteApp(id) {
+    if (!confirm('Hapus aplikasi ini?')) return;
+    apps = apps.filter(a => a.id !== id);
+    saveToStorage();
+    render();
+    showToast('Aplikasi dihapus');
+  }
+
+  function saveApp() {
+    const name = document.getElementById('fName').value.trim();
+    const desc = document.getElementById('fDesc').value.trim();
+    const category = document.getElementById('fCategory').value.trim();
+    if (!name || !desc || !category) {
+      showToast('Nama, deskripsi, dan kategori wajib diisi', true);
+      return;
+    }
+    const editId = document.getElementById('editId').value;
+    const urlVal = document.getElementById('fUrl').value.trim();
+    const tagsRaw = document.getElementById('fTags').value.trim();
+    const data = {
+      name,
+      description: desc,
+      category,
+      status: document.getElementById('fStatus').value,
+      url: urlVal || '#',
+      icon: document.getElementById('fIcon').value.trim() || '📦',
+      tags: tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : []
+    };
+
+    if (editId) {
+      const idx = apps.findIndex(a => a.id == editId);
+      if (idx !== -1) apps[idx] = { ...apps[idx], ...data };
+      showToast('Aplikasi diperbarui ✓');
+    } else {
+      const newId = apps.length ? Math.max(...apps.map(a => a.id)) + 1 : 1;
+      apps.push({ id: newId, ...data });
+      showToast('Aplikasi ditambahkan ✓');
+    }
+
+    saveToStorage();
+    closeModal();
+    render();
+  }
+
+  // ============================
+  // SEARCH
+  // ============================
+  document.getElementById('searchInput').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    render();
+  });
+
+  // ============================
+  // TOAST
+  // ============================
+  function showToast(msg, isError) {
+    const t = document.getElementById('toast');
+    t.textContent = (isError ? '⚠️ ' : '✅ ') + msg;
+    t.style.borderColor = isError ? '#f87171' : 'var(--gold)';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // Close modal on overlay click
+  document.getElementById('modalOverlay').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+
+  // ============================
+  // INIT
+  // ============================
+  loadApps();
+</script>
+</body>
+</html>

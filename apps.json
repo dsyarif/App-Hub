@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "name": "Contoh: Kalkulator TPP",
+    "description": "Menghitung Tambahan Penghasilan Pegawai berdasarkan kehadiran dan kinerja.",
+    "category": "Kepegawaian",
+    "url": "#",
+    "icon": "💰",
+    "status": "aktif",
+    "tags": ["TPP", "Keuangan", "ASN"]
+  },
+  {
+    "id": 2,
+    "name": "Contoh: Rekap Absensi",
+    "description": "Rekapitulasi data absensi pegawai bulanan dari sistem fingerprint.",
+    "category": "Kepegawaian",
+    "url": "#",
+    "icon": "📋",
+    "status": "aktif",
+    "tags": ["Absensi", "Monitoring"]
+  },
+  {
+    "id": 3,
+    "name": "Contoh: Analisis Renval",
+    "description": "Alat bantu perencanaan dan evaluasi kebutuhan pegawai tahunan.",
+    "category": "Perencanaan",
+    "url": "#",
+    "icon": "📊",
+    "status": "aktif",
+    "tags": ["Renval", "Analisis", "Formasi"]
+  },
+  {
+    "id": 4,
+    "name": "Contoh: Generator SK",
+    "description": "Generator otomatis Surat Keputusan berdasarkan template standar.",
+    "category": "Administrasi",
+    "url": "#",
+    "icon": "📄",
+    "status": "beta",
+    "tags": ["SK", "Surat", "Otomasi"]
+  }
+]
